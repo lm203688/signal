@@ -259,8 +259,8 @@ extension SignalGame {
     static func previewNear() -> SignalGame {
         SignalGame(fixture: fixtureFloor(start: SignalPoint(x: 2, y: 2), sweeper: SignalPoint(x: 3, y: 4)),
                    player: SignalPoint(x: 2, y: 2), floorIndex: 6, resonance: 7, marks: 4, steps: 21,
-                   revealedDistance: 2,
-                   logLine: "YOU STAND STILL AND LISTEN. NOISE 7")
+                   logLine: "YOU STAND STILL AND LISTEN. NOISE 7",
+                   revealedDistance: 2)
     }
 
     static func previewReport() -> SignalGame {
@@ -272,7 +272,7 @@ extension SignalGame {
     static func previewErased() -> SignalGame {
         SignalGame(fixture: fixtureFloor(start: SignalPoint(x: 2, y: 3), sweeper: SignalPoint(x: 2, y: 3)),
                    player: SignalPoint(x: 2, y: 3), floorIndex: 5, resonance: 9, marks: 3, steps: 28,
-                   phase: .report, verdict: .erased, caught: true,
-                   logLine: "THE SWEEPER FOUND YOU AFTER 2 ROOMS.")
+                   phase: .report, verdict: .erased,
+                   logLine: "THE SWEEPER FOUND YOU AFTER 2 ROOMS.", caught: true)
     }
 }
