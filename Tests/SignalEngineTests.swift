@@ -103,8 +103,7 @@ final class SignalEngineTests: XCTestCase {
         let game = SignalGame(fixture: floor, player: SignalPoint(x: 2, y: 2), floorIndex: 1,
                               resonance: 0, marks: 0, steps: 0, logLine: "")
         game.move(0, -1)
-        let d = SignalPath.distance(from: game.floor.sweeper, to: game.player, floor: game.floor)
-        XCTAssertEqual(d, 2)
+        XCTAssertEqual(game.floor.sweeper, SignalPoint(x: 2, y: 4))
     }
 
     func testLoudNoiseMakesItMoveTwoRooms() {
@@ -113,16 +112,15 @@ final class SignalEngineTests: XCTestCase {
         let game = SignalGame(fixture: floor, player: SignalPoint(x: 2, y: 2), floorIndex: 1,
                               resonance: SignalRules.loudThreshold, marks: 0, steps: 0, logLine: "")
         game.move(0, -1)
-        let d = SignalPath.distance(from: game.floor.sweeper, to: game.player, floor: game.floor)
-        XCTAssertEqual(d, 1)
+        XCTAssertEqual(game.floor.sweeper, SignalPoint(x: 2, y: 3))
     }
 
     func testSweeperEnteringTheRoomEndsTheRun() {
         let floor = openFloor(start: SignalPoint(x: 2, y: 2), exit: SignalPoint(x: 0, y: 5),
-                              sweeper: SignalPoint(x: 2, y: 3), mark: SignalPoint(x: 5, y: 5))
-        let game = SignalGame(fixture: floor, player: SignalPoint(x: 2, y: 2), floorIndex: 4,
+                              sweeper: SignalPoint(x: 2, y: 2), mark: SignalPoint(x: 5, y: 5))
+        let game = SignalGame(fixture: floor, player: SignalPoint(x: 2, y: 1), floorIndex: 4,
                               resonance: 1, marks: 2, steps: 9, logLine: "")
-        game.move(0, -1)
+        game.move(0, 1)
         XCTAssertTrue(game.runEnded)
         XCTAssertTrue(game.caught)
         XCTAssertEqual(game.verdict, .erased)

@@ -54,7 +54,7 @@ final class SignalGame: ObservableObject {
         self.logLine = logLine
         self.caught = caught
         self.revealedDistance = revealedDistance
-        self.collectsAt = collectsAt
+        self.collectsAt = collectsAt ?? floor.mark
         self.heard = SignalGame.band(from: SignalPath.distance(from: player, to: floor.sweeper, floor: floor) ?? 99)
     }
 
